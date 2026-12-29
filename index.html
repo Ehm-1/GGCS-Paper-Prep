@@ -3,179 +3,86 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Science Test</title>
-<script src="https://accounts.google.com/gsi/client" async></script>
+<title>GGCS Science Test</title>
 <style>
-:root{--navy:#10345c;--gold:#f2c14e;--bg:#f4f6f9;--card:#fff;--line:#e2e6ec;--text:#1a1a1a;--accent:#10345c;box-sizing:border-box;padding-bottom:env(safe-area-inset-bottom,0)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1319;--card:#1a2028;--line:#2a323e;--text:#edf0f4;--accent:#9dc0ea}}
-:root[data-theme=dark]{--bg:#0f1319;--card:#1a2028;--line:#2a323e;--text:#edf0f4;--accent:#9dc0ea}
-body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 -apple-system,"Segoe UI",Roboto,sans-serif}
-header{position:sticky;top:0;z-index:2;background:linear-gradient(135deg,#10345c,#0a2440);color:#fff;text-align:center;padding:calc(12px + env(safe-area-inset-top,0px)) 16px 12px}
-header b{display:block;font-size:1.1rem}header span{font-size:.75rem;color:#cfd8e3}
-main{max-width:720px;margin:auto;padding:16px}
-h2{color:var(--accent)}
-button,select,input:not([type=radio]){font:inherit;padding:.7rem;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--text)}
-#menu{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-#menu[hidden],#login[hidden]{display:none}
-button{cursor:pointer}
-#menu button,#done{min-height:100px;font-weight:700;color:var(--accent);border-radius:16px;box-shadow:0 2px 8px rgba(16,52,92,.08);white-space:pre-line;font-size:.95rem}
-#done{width:100%;min-height:0;background:#10345c;color:#fff}
-fieldset{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:12px;margin:14px 0;break-inside:avoid}
-fieldset label{display:block;padding:.4rem}
-#timer{font-weight:bold;text-align:center}
-table{width:100%;border-collapse:collapse;background:var(--card)}td,th{border:1px solid var(--line);padding:.4rem}
-#menu button:not([data-go]){grid-column:1/-1;min-height:0}
-footer{margin-top:20px;padding:14px;border-radius:16px;border-top:3px solid var(--gold);background:linear-gradient(135deg,#17784a,#0b4429);color:#fff;text-align:center;font-weight:700}
-@media print{.no-print,header{display:none}.page{break-before:page}}
-header{display:flex;align-items:center;justify-content:space-between;gap:12px}
-header img{width:48px;height:48px;object-fit:contain;background:#fff;border-radius:50%}
-@media print{header{display:none}}
-
-:root,:root:not([data-theme=light]),:root[data-theme=dark]{--bg:#140f2d;--card:#221a45;--line:#3d3270;--text:#f6f3ff;--accent:#c8ff4d}
-body{background:radial-gradient(circle at top right,#43208f,transparent 60%),#140f2d;min-height:100vh;font-family:Poppins,system-ui,sans-serif}
-header{background:linear-gradient(100deg,#7c3aed,#db2777,#f97316);border-radius:0 0 24px 24px}
-header b{font-size:1.35rem;font-weight:800}header span{color:#fff}
-#hero{text-align:center;margin:18px 0}
-#hero strong{display:block;font-size:2rem;font-weight:800;line-height:1.15}
-#hero[hidden]{display:none}
-#login{display:flex;justify-content:center}
-#login[hidden]{display:none}
-#menu button[data-go]{border:0;border-radius:24px;min-height:125px;font-size:1.05rem;box-shadow:0 8px 20px #0006;transition:transform .15s}
-#menu button[data-go]:active{transform:scale(.95)}
-#menu [data-go=practice]{background:#c8ff4d;color:#1a2600}
-#menu [data-go=test]{background:#ff5ca8;color:#2b0016}
-#menu [data-go=paper]{background:#5ce1ff;color:#00222b}
-#menu [data-go=history]{background:#ffc94d;color:#2b1c00}
-fieldset{border-radius:18px;border-left-color:#c8ff4d}
-footer{background:linear-gradient(100deg,#7c3aed,#db2777);border:0}
-@media print{body{background:#fff;color:#000;min-height:0}fieldset,table{background:#fff}h2{color:#000}footer{display:none}}
+*{box-sizing:border-box}body{margin:0;background:#0b1020;color:#f4f6ff;font:16px/1.5 system-ui,sans-serif}
+header{padding:22px 18px 8px;max-width:760px;margin:auto}
+.tag{display:inline-block;background:#c8ff4d;color:#162000;font-weight:800;font-size:.72rem;padding:4px 10px;border-radius:99px;letter-spacing:.06em}
+h1{font-size:2.1rem;line-height:1.05;margin:12px 0 6px}h1 span{color:#c8ff4d}
+.sub{color:#aab3d6;margin:0}main{max-width:760px;margin:auto;padding:16px 18px 40px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}
+select,button{font:inherit;border-radius:14px;border:1px solid #26305a;background:#151c38;color:#fff;padding:13px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{text-align:left;min-height:128px;border:0;cursor:pointer}
+.card:active{transform:scale(.97)}.card b{display:block;font-size:1.12rem;margin:8px 0 4px}.card small{color:#aab3d6}
+.ico{font-size:1.6rem}.lime{background:#1d2b12}.pink{background:#2b1626}.blue{background:#12283b}.amber{background:#2b2412}
+.q{background:#151c38;border:1px solid #26305a;border-radius:18px;padding:16px;margin:12px 0}
+.q p{font-weight:700;margin:0 0 10px}.opt{display:block;background:#0f1630;border:1px solid #26305a;border-radius:12px;padding:11px;margin:8px 0;cursor:pointer}
+.opt.right{border-color:#c8ff4d;background:#1d2b12}.opt.wrong{border-color:#ff5c7a;background:#2b1620}
+.primary{width:100%;background:#c8ff4d;color:#162000;font-weight:800;border:0;margin-top:14px;cursor:pointer}
+.ghost{width:100%;background:none;cursor:pointer;margin-top:10px}
+#timer{text-align:center;font-weight:800;color:#c8ff4d;min-height:24px}
+.score{font-size:2.4rem;font-weight:900;text-align:center}.score span{color:#c8ff4d}
+table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid #26305a;padding:10px;text-align:left}
+footer{text-align:center;color:#7782ad;font-size:.8rem;padding:20px}
 </style>
 </head>
 <body>
-<header><img src="icons/hed-logo.png" alt="Higher Education Department, Punjab" onerror="this.style.visibility='hidden'"><div><b>Science Test</b><span>9th, 10th, 1st Year, 2nd Year</span></div><img src="icons/college-logo.png" alt="College logo" onerror="this.style.visibility='hidden'"></header>
+<header>
+<span class="tag">GGCS RWP · DEMO</span>
+<h1>Exam ready?<br><span>Let us go.</span></h1>
+<p class="sub">Biology, Physics and Chemistry. Practice, timed tests and paper questions for 9th, 10th, 1st Year and 2nd Year.</p>
+</header>
 <main>
-<div id="hero" class="no-print"><strong>Exam ready?<br>Let’s go 🚀</strong>Practice, test yourself and track your score</div>
-<div id="login"></div>
-<div id="menu" class="no-print" hidden>
+<div id="home">
+<div class="row">
 <select id="sub"><option>Biology</option><option>Physics</option><option>Chemistry</option></select>
 <select id="cls"><option>9th</option><option>10th</option><option>1st Year</option><option>2nd Year</option></select>
-<div id="ch" style="grid-column:1/-1"></div>
-<button data-go="practice">📖
-Preparation</button>
-<button data-go="test">⏱️
-Test your skill</button>
-<button data-go="paper">📝
-Short and long questions</button>
-<button data-go="history">📊
-My results</button>
-<button onclick="print()">🖨️
-Print</button>
 </div>
-<p id="msg" role="status"></p>
-<div id="timer" class="no-print"></div>
+<div class="grid">
+<button class="card lime" onclick="practice()"><span class="ico">📖</span><b>Preparation</b><small>MCQs with instant answer</small></button>
+<button class="card pink" onclick="test()"><span class="ico">⏱️</span><b>Test your skill</b><small>Timed test, result at the end</small></button>
+<button class="card blue" onclick="paper()"><span class="ico">📝</span><b>Paper questions</b><small>Short and long questions</small></button>
+<button class="card amber" onclick="history()"><span class="ico">📊</span><b>My results</b><small>Your scores on this phone</small></button>
+</div>
+</div>
+<p id="timer"></p>
 <div id="view"></div>
-<footer>Developer: Ahmar Abrar Khan &amp; Claude AI</footer>
 </main>
+<footer>Govt. Graduate College Satellite Town, Rawalpindi<br>Developer: Ahmar Abrar Khan</footer>
 <script>
-const API = 'PASTE_WEB_APP_URL';
-const CLIENT_ID = 'PASTE_CLIENT_ID';
-const $ = id => document.getElementById(id);
-const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-let token, clock, busy;
-
-onload = () => {
-  google.accounts.id.initialize({client_id: CLIENT_ID, callback: r => {
-    token = r.credential; $('menu').hidden = false; $('login').hidden = true; $('hero').hidden = true; loadChapters();
-  }});
-  google.accounts.id.renderButton($('login'), {theme: 'outline'});
-};
-
-async function call(data) {
-  $('msg').textContent = 'Please wait...';
-  const res = await fetch(API, {method: 'POST', body: JSON.stringify({token, ...data})});
-  const out = await res.json();
-  if (out.error) throw new Error(out.error);
-  $('msg').textContent = '';
-  return out;
-}
-
-const card = (q, i) => `<fieldset><legend>Question ${i + 1}</legend><p>${esc(q.question)}</p>${q.options.map(o =>
-  `<label><input type="radio" name="q${i}" value="${esc(o)}"> ${esc(o)}</label>`).join('')}<b></b></fieldset>`;
-
-const picked = i => document.querySelector(`[name=q${i}]:checked`)?.value || '';
-
-const actions = {
-  async practice(data) {
-    const {mcqs} = await call(data);
-    $('view').innerHTML = mcqs.map(card).join('');
-    $('view').querySelectorAll('fieldset').forEach((f, i) => f.onchange = () => {
-      f.querySelector('b').textContent = picked(i) === mcqs[i].answer ? 'Correct' : 'Wrong. Answer: ' + mcqs[i].answer;
-    });
-  },
-  async test(data) {
-    const t = await call(data);
-    const end = Date.now() + t.min * 60000;
-    $('view').innerHTML = t.mcqs.map(card).join('') + '<button id="done">Submit test</button>';
-    $('menu').hidden = true;
-    const finish = async () => {
-      if (busy) return;
-      busy = true;
-      try {
-        const r = await call({action: 'submit', id: t.id, picks: t.mcqs.map((q, i) => picked(i))});
-        const picks = t.mcqs.map((q, i) => picked(i));
-        clearInterval(clock); $('timer').textContent = ''; $('menu').hidden = false;
-        $('view').innerHTML = `<h2>Result: ${r.score} / ${r.total}</h2><ol>${r.mcqs.map((q, i) =>
-          `<li>${esc(q.question)}<br>Your answer: ${esc(picks[i] || 'none')}<br>Correct: ${esc(q.answer)}</li>`).join('')}</ol>`;
-      } catch (e) {
-        $('msg').textContent = e.message + ' Press Submit to try again.';
-        $('menu').hidden = false;
-      }
-      busy = false;
-    };
-    $('done').onclick = finish;
-    clock = setInterval(() => {
-      const s = Math.max(0, Math.round((end - Date.now()) / 1000));
-      $('timer').textContent = `Time left: ${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
-      if (!s) { clearInterval(clock); finish(); }
-    }, 500);
-  },
-  async paper(data) {
-    const p = await call(data);
-    const list = a => '<ol>' + a.map(q => `<li>${esc(q)}</li>`).join('') + '</ol>';
-    $('view').innerHTML = `<h2>Short questions</h2>${list(p.short)}<h2 class="page">Long questions</h2>${list(p.long)}`;
-  },
-  async history(data) {
-    const {rows} = await call(data);
-    const got = rows.reduce((s, r) => s + r.score, 0), all = rows.reduce((s, r) => s + r.total, 0);
-    $('view').innerHTML = `<h2>Overall: ${all ? Math.round(got / all * 100) : 0}% (${got} / ${all})</h2>
-      <table><tr><th>Date</th><th>Class</th><th>Score</th></tr>${rows.reverse().map(r =>
-      `<tr><td>${esc(r.date)}</td><td>${esc(r.cls)}</td><td>${r.score} / ${r.total}</td></tr>`).join('')}</table>`;
-  }
-};
-
-async function loadChapters() {
-  const subject = $('sub').value, cls = $('cls').value;
-  $('ch').innerHTML = $('view').innerHTML = '';
-  try {
-    const {chapters} = await call({action: 'chapters', subject, cls});
-    if (subject !== $('sub').value || cls !== $('cls').value) return;
-    $('ch').innerHTML = '<select id="chs" style="width:100%"><option value="">All chapters</option>' +
-      chapters.map(c => `<option value="${esc(c)}">Chapter ${esc(c)}</option>`).join('') + '</select>';
-  } catch (e) {
-    $('msg').textContent = e.message;
-  }
-}
-$('sub').onchange = $('cls').onchange = loadChapters;
-
-document.querySelectorAll('[data-go]').forEach(b => b.onclick = async () => {
-  clearInterval(clock); $('timer').textContent = ''; $('view').innerHTML = '';
-  const action = b.dataset.go;
-  try {
-    await actions[action]({action, subject: $('sub').value, cls: $('cls').value, chapters: $('chs')?.value || ''});
-  } catch (e) {
-    $('msg').textContent = e.message;
-  }
-});
+const BANK={
+Biology:[
+{q:"Which organelle is known as the powerhouse of the cell?",o:["Nucleus","Mitochondria","Ribosome","Golgi body"],a:"Mitochondria"},
+{q:"Photosynthesis takes place in which part of the plant cell?",o:["Chloroplast","Vacuole","Cytoplasm","Cell wall"],a:"Chloroplast"},
+{q:"DNA is mainly found in the:",o:["Ribosome","Lysosome","Nucleus","Vacuole"],a:"Nucleus"}],
+Physics:[
+{q:"SI unit of force is:",o:["Joule","Newton","Watt","Pascal"],a:"Newton"},
+{q:"Speed of light in vacuum is about:",o:["3 x 10^6 m/s","3 x 10^8 m/s","3 x 10^5 m/s","3 x 10^10 m/s"],a:"3 x 10^8 m/s"},
+{q:"Which quantity is a vector?",o:["Mass","Time","Velocity","Temperature"],a:"Velocity"}],
+Chemistry:[
+{q:"Chemical symbol of sodium is:",o:["So","Sd","Na","N"],a:"Na"},
+{q:"pH of a neutral solution is:",o:["0","1","7","14"],a:"7"},
+{q:"Which gas is released when acid reacts with a metal?",o:["Oxygen","Hydrogen","Carbon dioxide","Nitrogen"],a:"Hydrogen"}]};
+const $=id=>document.getElementById(id);
+const qs=()=>BANK[$('sub').value];
+const card=(q,i)=>`<div class="q"><p>${i+1}. ${q.q}</p>${q.o.map(o=>`<label class="opt"><input type="radio" name="q${i}" value="${o}"> ${o}</label>`).join('')}</div>`;
+const pick=i=>document.querySelector(`[name=q${i}]:checked`)?.value||'';
+const back=`<button class="ghost" onclick="goHome()">Back</button>`;
+function goHome(){$('view').innerHTML='';$('timer').textContent='';$('home').style.display='';clearInterval(window.clock)}
+function practice(){$('home').style.display='none';$('view').innerHTML=`<h2>${$('sub').value} · ${$('cls').value}</h2>`+qs().map(card).join('')+back;
+document.querySelectorAll('.q').forEach((el,i)=>el.onchange=()=>{el.querySelectorAll('.opt').forEach(l=>{const v=l.querySelector('input').value;l.className='opt'+(v===qs()[i].a?' right':pick(i)===v?' wrong':'')})})}
+function test(){$('home').style.display='none';let end=Date.now()+3*60000;
+$('view').innerHTML=`<h2>Timed test</h2>`+qs().map(card).join('')+`<button class="primary" onclick="finish()">Submit test</button>`;
+window.clock=setInterval(()=>{let s=Math.max(0,Math.round((end-Date.now())/1000));$('timer').textContent='Time left '+Math.floor(s/60)+':'+String(s%60).padStart(2,'0');if(!s)finish()},500)}
+function finish(){clearInterval(window.clock);$('timer').textContent='';let score=qs().filter((q,i)=>pick(i)===q.a).length;
+let rows=JSON.parse(localStorage.getItem('stResults')||'[]');rows.push({d:new Date().toLocaleDateString(),s:$('sub').value,c:$('cls').value,score,t:qs().length});
+localStorage.setItem('stResults',JSON.stringify(rows));
+$('view').innerHTML=`<div class="score">${score}<span> / ${qs().length}</span></div><p style="text-align:center;color:#aab3d6">${$('sub').value} · ${$('cls').value}</p>`+
+qs().map((q,i)=>`<div class="q"><p>${q.q}</p>Your answer: ${pick(i)||'none'}<br><b style="color:#c8ff4d">Correct: ${q.a}</b></div>`).join('')+back}
+function paper(){$('home').style.display='none';$('view').innerHTML=`<h2>Short questions</h2><div class="q"><ol><li>Define the key terms of chapter 1 of ${$('sub').value}.</li><li>Differentiate between the two main concepts of this chapter.</li><li>Write two applications in daily life.</li></ol></div><h2>Long questions</h2><div class="q"><ol><li>Explain the main process of chapter 1 with a labelled diagram.</li><li>Discuss its importance with examples.</li></ol></div><button class="primary" onclick="print()">Print</button>`+back}
+function history(){$('home').style.display='none';let rows=JSON.parse(localStorage.getItem('stResults')||'[]');
+$('view').innerHTML='<h2>My results</h2>'+(rows.length?`<table><tr><th>Date</th><th>Subject</th><th>Class</th><th>Score</th></tr>${rows.reverse().map(r=>`<tr><td>${r.d}</td><td>${r.s}</td><td>${r.c}</td><td>${r.score} / ${r.t}</td></tr>`).join('')}</table>`:'<p>No test yet. Take a timed test first.</p>')+back}
 </script>
 </body>
 </html>
