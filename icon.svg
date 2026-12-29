@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<rect width="512" height="512" rx="90" fill="#10345c"/>
+<circle cx="256" cy="256" r="205" fill="none" stroke="#f2c14e" stroke-width="10"/>
+<text x="256" y="185" font-family="Arial" font-size="72" text-anchor="middle">🌾</text>
+<text x="256" y="295" font-family="Arial" font-size="92" font-weight="bold" fill="#ffffff" text-anchor="middle">GGCS</text>
+<rect x="156" y="325" width="200" height="8" rx="4" fill="#f2c14e"/>
+<text x="256" y="385" font-family="Arial" font-size="44" font-weight="bold" fill="#f2c14e" text-anchor="middle">PAPER PREP</text>
+</svg>
