@@ -5,34 +5,35 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GGCS Science Test</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#0b1020;color:#f4f6ff;font:16px/1.5 system-ui,sans-serif}
-header{padding:22px 18px 8px;max-width:760px;margin:auto}
-.tag{display:inline-block;background:#c8ff4d;color:#162000;font-weight:800;font-size:.72rem;padding:4px 10px;border-radius:99px;letter-spacing:.06em}
-h1{font-size:2.1rem;line-height:1.05;margin:12px 0 6px}h1 span{color:#c8ff4d}
-.sub{color:#aab3d6;margin:0}main{max-width:760px;margin:auto;padding:16px 18px 40px}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}
-select,button{font:inherit;border-radius:14px;border:1px solid #26305a;background:#151c38;color:#fff;padding:13px}
+*{box-sizing:border-box}body{margin:0;background:#f4f6f9;color:#1a1a1a;font:16px/1.5 system-ui,sans-serif}
+header{background:linear-gradient(135deg,#10345c,#0a2440);color:#fff;border-bottom:3px solid #f2c14e;padding:20px 18px}
+.wrap{max-width:760px;margin:auto}
+.tag{display:inline-block;background:#f2c14e;color:#3d2e00;font-weight:800;font-size:.72rem;padding:4px 10px;border-radius:99px;letter-spacing:.06em}
+h1{font-size:1.9rem;line-height:1.1;margin:12px 0 6px}h1 span{color:#f2c14e}
+.sub{color:#cfd8e3;margin:0;font-size:.92rem}main{max-width:760px;margin:auto;padding:16px 18px 40px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 14px}
+select,button{font:inherit;border-radius:12px;border:1px solid #e2e6ec;background:#fff;color:#1a1a1a;padding:13px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.card{text-align:left;min-height:128px;border:0;cursor:pointer}
-.card:active{transform:scale(.97)}.card b{display:block;font-size:1.12rem;margin:8px 0 4px}.card small{color:#aab3d6}
-.ico{font-size:1.6rem}.lime{background:#1d2b12}.pink{background:#2b1626}.blue{background:#12283b}.amber{background:#2b2412}
-.q{background:#151c38;border:1px solid #26305a;border-radius:18px;padding:16px;margin:12px 0}
-.q p{font-weight:700;margin:0 0 10px}.opt{display:block;background:#0f1630;border:1px solid #26305a;border-radius:12px;padding:11px;margin:8px 0;cursor:pointer}
-.opt.right{border-color:#c8ff4d;background:#1d2b12}.opt.wrong{border-color:#ff5c7a;background:#2b1620}
-.primary{width:100%;background:#c8ff4d;color:#162000;font-weight:800;border:0;margin-top:14px;cursor:pointer}
-.ghost{width:100%;background:none;cursor:pointer;margin-top:10px}
-#timer{text-align:center;font-weight:800;color:#c8ff4d;min-height:24px}
-.score{font-size:2.4rem;font-weight:900;text-align:center}.score span{color:#c8ff4d}
-table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid #26305a;padding:10px;text-align:left}
-footer{text-align:center;color:#7782ad;font-size:.8rem;padding:20px}
+.card{text-align:left;min-height:124px;cursor:pointer;box-shadow:0 2px 8px rgba(16,52,92,.08);border-top:4px solid #10345c}
+.card:active{transform:scale(.97)}.card b{display:block;color:#10345c;font-size:1.08rem;margin:8px 0 4px}.card small{color:#667085}
+.ico{font-size:1.55rem}.c1{border-top-color:#1a7f4e}.c2{border-top-color:#b3261e}.c3{border-top-color:#10345c}.c4{border-top-color:#f2c14e}
+.q{background:#fff;border:1px solid #e2e6ec;border-left:4px solid #f2c14e;border-radius:12px;padding:16px;margin:12px 0}
+.q p{font-weight:700;margin:0 0 10px}.opt{display:block;background:#f4f6f9;border:1px solid #e2e6ec;border-radius:10px;padding:11px;margin:8px 0;cursor:pointer}
+.opt.right{border-color:#1a7f4e;background:#e3f4ea}.opt.wrong{border-color:#b3261e;background:#fdeceb}
+.primary{width:100%;background:#10345c;color:#fff;font-weight:800;border:0;margin-top:14px;cursor:pointer}
+.ghost{width:100%;background:none;cursor:pointer;margin-top:10px;color:#10345c;font-weight:700}
+#timer{text-align:center;font-weight:800;color:#b3261e;min-height:24px}
+.score{font-size:2.4rem;font-weight:900;text-align:center;color:#10345c}.score span{color:#1a7f4e}
+table{width:100%;border-collapse:collapse;background:#fff}td,th{border:1px solid #e2e6ec;padding:10px;text-align:left}
+footer{max-width:760px;margin:0 auto 24px;padding:14px;border-radius:14px;background:linear-gradient(135deg,#17784a,#0b4429);color:#fff;text-align:center;font-size:.85rem}
 </style>
 </head>
 <body>
-<header>
-<span class="tag">GGCS RWP · DEMO</span>
+<header><div class="wrap">
+<span class="tag">GGCS RWP</span>
 <h1>Exam ready?<br><span>Let us go.</span></h1>
 <p class="sub">Biology, Physics and Chemistry. Practice, timed tests and paper questions for 9th, 10th, 1st Year and 2nd Year.</p>
-</header>
+</div></header>
 <main>
 <div id="home">
 <div class="row">
@@ -40,10 +41,10 @@ footer{text-align:center;color:#7782ad;font-size:.8rem;padding:20px}
 <select id="cls"><option>9th</option><option>10th</option><option>1st Year</option><option>2nd Year</option></select>
 </div>
 <div class="grid">
-<button class="card lime" onclick="practice()"><span class="ico">📖</span><b>Preparation</b><small>MCQs with instant answer</small></button>
-<button class="card pink" onclick="test()"><span class="ico">⏱️</span><b>Test your skill</b><small>Timed test, result at the end</small></button>
-<button class="card blue" onclick="paper()"><span class="ico">📝</span><b>Paper questions</b><small>Short and long questions</small></button>
-<button class="card amber" onclick="history()"><span class="ico">📊</span><b>My results</b><small>Your scores on this phone</small></button>
+<button class="card c1" onclick="practice()"><span class="ico">📖</span><b>Preparation</b><small>MCQs with instant answer</small></button>
+<button class="card c2" onclick="test()"><span class="ico">⏱️</span><b>Test your skill</b><small>Timed test, result at the end</small></button>
+<button class="card c3" onclick="paper()"><span class="ico">📝</span><b>Paper questions</b><small>Short and long questions</small></button>
+<button class="card c4" onclick="history()"><span class="ico">📊</span><b>My results</b><small>Your scores on this phone</small></button>
 </div>
 </div>
 <p id="timer"></p>
@@ -78,8 +79,8 @@ window.clock=setInterval(()=>{let s=Math.max(0,Math.round((end-Date.now())/1000)
 function finish(){clearInterval(window.clock);$('timer').textContent='';let score=qs().filter((q,i)=>pick(i)===q.a).length;
 let rows=JSON.parse(localStorage.getItem('stResults')||'[]');rows.push({d:new Date().toLocaleDateString(),s:$('sub').value,c:$('cls').value,score,t:qs().length});
 localStorage.setItem('stResults',JSON.stringify(rows));
-$('view').innerHTML=`<div class="score">${score}<span> / ${qs().length}</span></div><p style="text-align:center;color:#aab3d6">${$('sub').value} · ${$('cls').value}</p>`+
-qs().map((q,i)=>`<div class="q"><p>${q.q}</p>Your answer: ${pick(i)||'none'}<br><b style="color:#c8ff4d">Correct: ${q.a}</b></div>`).join('')+back}
+$('view').innerHTML=`<div class="score">${score}<span> / ${qs().length}</span></div><p style="text-align:center;color:#667085">${$('sub').value} · ${$('cls').value}</p>`+
+qs().map((q,i)=>`<div class="q"><p>${q.q}</p>Your answer: ${pick(i)||'none'}<br><b style="color:#1a7f4e">Correct: ${q.a}</b></div>`).join('')+back}
 function paper(){$('home').style.display='none';$('view').innerHTML=`<h2>Short questions</h2><div class="q"><ol><li>Define the key terms of chapter 1 of ${$('sub').value}.</li><li>Differentiate between the two main concepts of this chapter.</li><li>Write two applications in daily life.</li></ol></div><h2>Long questions</h2><div class="q"><ol><li>Explain the main process of chapter 1 with a labelled diagram.</li><li>Discuss its importance with examples.</li></ol></div><button class="primary" onclick="print()">Print</button>`+back}
 function history(){$('home').style.display='none';let rows=JSON.parse(localStorage.getItem('stResults')||'[]');
 $('view').innerHTML='<h2>My results</h2>'+(rows.length?`<table><tr><th>Date</th><th>Subject</th><th>Class</th><th>Score</th></tr>${rows.reverse().map(r=>`<tr><td>${r.d}</td><td>${r.s}</td><td>${r.c}</td><td>${r.score} / ${r.t}</td></tr>`).join('')}</table>`:'<p>No test yet. Take a timed test first.</p>')+back}
