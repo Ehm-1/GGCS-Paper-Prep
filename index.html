@@ -9,6 +9,13 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f4f6f9;color:#1a1a1a;font:16px/1.5 system-ui,sans-serif}
+#splash{position:fixed;inset:0;background:#fff;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;transition:opacity .5s}
+#splash img{width:190px;height:190px;object-fit:contain}
+#splash h2{color:#10345c;font-size:1.8rem;margin:18px 0 4px}
+#splash p{color:#667085;margin:0;font-size:.92rem}
+#splash .line{width:70px;height:4px;background:#f2c14e;border-radius:99px;margin:18px 0 12px}
+#splash .motto{color:#10345c;font-weight:800;letter-spacing:.14em;font-size:.75rem}
+#splash small{color:#98a2b3;margin-top:26px}
 header{background:linear-gradient(135deg,#10345c,#0a2440);color:#fff;border-bottom:3px solid #f2c14e;padding:20px 18px}
 .wrap{max-width:760px;margin:auto}
 .tag{display:inline-block;background:#f2c14e;color:#3d2e00;font-weight:800;font-size:.72rem;padding:4px 10px;border-radius:99px;letter-spacing:.06em}
@@ -32,6 +39,14 @@ footer{max-width:760px;margin:0 auto 24px;padding:14px;border-radius:14px;backgr
 </style>
 </head>
 <body>
+<div id="splash" onclick="hideSplash()">
+<img src="icon-512.png" alt="GGCS Logo">
+<h2>GGCS Paper Prep</h2>
+<p>Govt. Graduate College Satellite Town, Rawalpindi</p>
+<div class="line"></div>
+<div class="motto">RESURGENCE &amp; PROSPERITY</div>
+<small>Tap to continue</small>
+</div>
 <header><div class="wrap">
 <span class="tag">GGCS RWP</span>
 <h1>Exam ready?<br><span>Let us go.</span></h1>
@@ -55,6 +70,8 @@ footer{max-width:760px;margin:0 auto 24px;padding:14px;border-radius:14px;backgr
 </main>
 <footer>Govt. Graduate College Satellite Town, Rawalpindi<br>Developer: Ahmar Abrar Khan</footer>
 <script>
+function hideSplash(){const s=document.getElementById('splash');if(!s)return;s.style.opacity='0';setTimeout(()=>s.remove(),500)}
+setTimeout(hideSplash,2500);
 const BANK={
 Biology:[
 {q:"Which organelle is known as the powerhouse of the cell?",o:["Nucleus","Mitochondria","Ribosome","Golgi body"],a:"Mitochondria"},
