@@ -3,7 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GGCS Science Test</title>
+<title>GGCS Paper Prep</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#10345c">
+<link rel="apple-touch-icon" href="icon-192.png">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f4f6f9;color:#1a1a1a;font:16px/1.5 system-ui,sans-serif}
 header{background:linear-gradient(135deg,#10345c,#0a2440);color:#fff;border-bottom:3px solid #f2c14e;padding:20px 18px}
@@ -84,6 +87,11 @@ qs().map((q,i)=>`<div class="q"><p>${q.q}</p>Your answer: ${pick(i)||'none'}<br>
 function paper(){$('home').style.display='none';$('view').innerHTML=`<h2>Short questions</h2><div class="q"><ol><li>Define the key terms of chapter 1 of ${$('sub').value}.</li><li>Differentiate between the two main concepts of this chapter.</li><li>Write two applications in daily life.</li></ol></div><h2>Long questions</h2><div class="q"><ol><li>Explain the main process of chapter 1 with a labelled diagram.</li><li>Discuss its importance with examples.</li></ol></div><button class="primary" onclick="print()">Print</button>`+back}
 function history(){$('home').style.display='none';let rows=JSON.parse(localStorage.getItem('stResults')||'[]');
 $('view').innerHTML='<h2>My results</h2>'+(rows.length?`<table><tr><th>Date</th><th>Subject</th><th>Class</th><th>Score</th></tr>${rows.reverse().map(r=>`<tr><td>${r.d}</td><td>${r.s}</td><td>${r.c}</td><td>${r.score} / ${r.t}</td></tr>`).join('')}</table>`:'<p>No test yet. Take a timed test first.</p>')+back}
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js');
+}
 </script>
 </body>
 </html>
